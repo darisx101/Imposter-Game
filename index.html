@@ -871,6 +871,138 @@
     .stamp.word{font-size:20px; padding:12px 14px;}
     .stamp.larper{font-size:18px; padding:12px 14px;}
   }
+
+  /* ===== Close-the-case winner picker ===== */
+  .win-list{display:flex; flex-direction:column; gap:8px; margin:16px 0 6px; text-align:left;}
+  .win-pick{
+    display:flex; align-items:center; justify-content:space-between;
+    width:100%;
+    background:var(--black); border:1.5px solid var(--line); border-radius:9px;
+    padding:12px 14px; color:var(--cream);
+    font-family:'Inter',sans-serif; font-size:15px; font-weight:600;
+    cursor:pointer; text-align:left;
+  }
+  .win-pick .wp-check{
+    width:22px; height:22px; border-radius:50%;
+    border:1.5px solid var(--muted-2);
+    display:flex; align-items:center; justify-content:center;
+    font-size:12px; color:transparent; flex-shrink:0;
+    transition:background .15s ease, border-color .15s ease, transform .2s cubic-bezier(.34,1.56,.64,1);
+  }
+  .win-pick.on{border-color:var(--cherry-bright); background:var(--wine-2);}
+  .win-pick.on .wp-check{background:var(--cherry); border-color:var(--cherry); color:var(--cream); transform:scale(1.08);}
+  .close-modal-card{max-height:calc(100dvh - 40px); overflow-y:auto;}
+
+  /* ===== Reveal: result line ===== */
+  .reveal-winners{font-size:13px; color:var(--muted); margin-top:10px; opacity:0; animation: fadeIn .3s ease 1s forwards;}
+  .reveal-winners b{color:var(--cream);}
+  .outcome-badge{
+    display:inline-block; margin-top:14px;
+    font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:2px; text-transform:uppercase;
+    padding:5px 12px; border-radius:100px; border:1px solid currentColor;
+  }
+  .outcome-badge.larpers{color:#ff2c4f;}
+  .outcome-badge.detectives{color:#4fa3d1;}
+  .outcome-badge.split{color:var(--muted);}
+  .reveal-screen .outcome-badge{opacity:0; animation: fadeIn .3s ease 1.1s forwards;}
+
+  /* ===== Case history table ===== */
+  .history-actions{display:flex; gap:10px; margin-bottom:16px;}
+  .history-actions .primary-btn{padding:13px;}
+  .table-scroll{overflow-x:auto; margin:0 -4px; padding:0 4px;}
+  .case-table{width:100%; border-collapse:collapse; font-size:13px;}
+  .case-table th{
+    font-family:'JetBrains Mono',monospace; font-size:9.5px; letter-spacing:1.5px; text-transform:uppercase;
+    color:var(--muted-2); font-weight:600; text-align:left; padding:0 8px 10px; border-bottom:1px solid var(--line);
+  }
+  .case-table td{padding:12px 8px; border-bottom:1px solid var(--line); vertical-align:top; color:var(--cream);}
+  .case-table td.muted{color:var(--muted);}
+  .case-table .num-col{font-family:'JetBrains Mono',monospace; color:var(--muted-2); white-space:nowrap;}
+  .case-table .clip{max-width:110px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .case-table tbody tr[data-case]{cursor:pointer; transition:background .12s ease;}
+  .case-table tbody tr[data-case]:hover{background:rgba(255,255,255,0.03);}
+  .case-table tbody tr[data-case]:active{background:rgba(210,4,45,0.08);}
+  .case-table .larper-name{color:#ff2c4f; font-weight:600;}
+  .case-table .chev{color:var(--cherry-bright); text-align:right; padding-left:0;}
+  .empty-note{font-size:13px; color:var(--muted); text-align:center; padding:26px 10px; line-height:1.6;}
+
+  /* ===== Case detail ===== */
+  .detail-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:6px 0 4px;}
+  .detail-item{background:var(--black); border:1px solid var(--line); border-radius:9px; padding:10px 12px;}
+  .detail-item .dl{font-family:'JetBrains Mono',monospace; font-size:9.5px; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted-2); margin-bottom:4px;}
+  .detail-item .dv{font-size:14px; font-weight:600; color:var(--cream); word-break:break-word;}
+  .role-tag{
+    display:inline-block; font-family:'JetBrains Mono',monospace; font-size:9.5px; letter-spacing:1.5px;
+    text-transform:uppercase; padding:3px 8px; border-radius:100px; border:1px solid currentColor;
+  }
+  .role-tag.larper{color:#ff2c4f;}
+  .role-tag.detective{color:#4fa3d1;}
+  .result-won{color:var(--cream); font-weight:700;}
+  .result-lost{color:var(--muted-2);}
+  .danger-btn{border-color:rgba(210,4,45,0.35); color:var(--cherry-bright);}
+  .danger-btn.armed{background:var(--cherry); border-color:var(--cherry); color:var(--cream);}
+
+  /* ===== Insights ===== */
+  .stat-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:18px;}
+  .stat-tile{
+    background: linear-gradient(180deg, var(--black-2), var(--black-3));
+    border:1px solid var(--line); border-radius:12px; padding:14px 14px 12px;
+  }
+  .stat-tile .sl{font-family:'JetBrains Mono',monospace; font-size:9.5px; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted-2);}
+  .stat-tile .sv{font-family:'Anton',sans-serif; font-size:30px; letter-spacing:0.5px; color:var(--cream); margin-top:4px; line-height:1.1;}
+  .stat-tile .ss{font-size:11.5px; color:var(--muted); margin-top:2px;}
+  .highlight-list{display:flex; flex-direction:column; gap:8px;}
+  .highlight{display:flex; justify-content:space-between; gap:12px; align-items:baseline; padding:10px 0; border-bottom:1px solid var(--line);}
+  .highlight:last-child{border-bottom:none;}
+  .highlight .hk{font-size:12.5px; color:var(--muted);}
+  .highlight .hv{font-size:14px; font-weight:700; color:var(--cream); text-align:right;}
+  .highlight .hv small{display:block; font-size:11px; font-weight:500; color:var(--muted); margin-top:2px;}
+
+  .bar-chart{display:flex; flex-direction:column; gap:10px;}
+  .bar-row{display:grid; grid-template-columns:minmax(64px,30%) 1fr auto; align-items:center; gap:10px; padding:2px 0;}
+  .bar-label{font-size:12.5px; color:var(--cream); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .bar-track{height:10px; background:rgba(243,231,225,0.05); border-radius:0 4px 4px 0;}
+  .bar-fill{height:100%; border-radius:0 4px 4px 0; transition:width .5s cubic-bezier(.2,.85,.3,1);}
+  .bar-val{font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--muted); min-width:28px; text-align:right;}
+
+  .split-bar{display:flex; gap:2px; height:14px; margin:4px 0 12px;}
+  .split-bar > div{height:100%;}
+  .split-bar > div:first-child{border-radius:4px 0 0 4px;}
+  .split-bar > div:last-child{border-radius:0 4px 4px 0;}
+  .split-bar > div:only-child{border-radius:4px;}
+  .legend{display:flex; flex-wrap:wrap; gap:8px 16px;}
+  .legend-item{display:flex; align-items:center; gap:7px; font-size:12px; color:var(--cream);}
+  .legend-item .sw{width:10px; height:10px; border-radius:3px; flex-shrink:0;}
+  .legend-item span.lv{color:var(--muted); font-family:'JetBrains Mono',monospace; font-size:11px;}
+
+  .line-chart svg{width:100%; height:auto; display:block; overflow:visible;}
+  .line-chart .pt{cursor:pointer;}
+  .chart-readout{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted); margin-top:8px; min-height:16px;}
+  .chart-readout b{color:var(--cream);}
+
+  .stats-table{width:100%; border-collapse:collapse; font-size:12.5px;}
+  .stats-table th{
+    font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:1.2px; text-transform:uppercase;
+    color:var(--muted-2); font-weight:600; text-align:right; padding:0 6px 10px; border-bottom:1px solid var(--line); white-space:nowrap;
+  }
+  .stats-table th:first-child, .stats-table td:first-child{text-align:left; padding-left:0;}
+  .stats-table td{padding:10px 6px; border-bottom:1px solid var(--line); text-align:right; font-family:'JetBrains Mono',monospace; color:var(--muted);}
+  .stats-table td:first-child{font-family:'Inter',sans-serif; font-weight:600; color:var(--cream);}
+  .stats-table td.hi{color:var(--cream);}
+
+  /* ===== Judge mode (custom word authors) ===== */
+  .author-select{
+    width:100%; background:var(--black); border:1.5px solid var(--line); color:var(--cream);
+    border-radius:9px; padding:11px 12px; font-size:16px; font-family:'Inter',sans-serif; outline:none;
+    margin-bottom:14px;
+  }
+  .author-select:focus{border-color:var(--cherry);}
+  .author-select.small{font-size:16px; padding:7px 10px; margin:8px 0 0; max-width:220px;}
+  .cw-author{font-size:11.5px; color:var(--muted-2); margin-top:4px; font-family:'JetBrains Mono',monospace; letter-spacing:0.5px;}
+  .stamp.judge{color:#4fa3d1; border-color:#4fa3d1; font-size:24px;}
+  .case-card.judge-card{border-style:dashed; opacity:0.85;}
+  .case-card.judge-card .tag{color:#4fa3d1;}
+  .role-tag.judge{color:var(--muted);}
 </style>
 </head>
 <body>
@@ -1188,7 +1320,12 @@ let state = {
   pendingWord: '',
   revealedCustomWords: new Set(),
   customWordStep: 'word', // 'word' | 'hints'
-  larperCount: 1
+  larperCount: 1,
+  cases: [],          // closed-case history, newest first (mirrors IndexedDB)
+  closePick: new Set(),// player ids picked as winners in the close-case overlay
+  viewCaseId: null,
+  confirmDeleteId: null,
+  pendingAuthor: ''   // who wrote the custom word being added ('' = not playing / not set)
 };
 
 function maxLarpers(){
@@ -1203,7 +1340,7 @@ function clampLarperCount(){
 function getAllTopics(){
   const all = Object.assign({}, TOPICS);
   if(state.customWords.length){
-    all['Custom Words'] = state.customWords.map(cw=>[cw.word, cw.hints.length ? cw.hints : ['Mystery']]);
+    all['Custom Words'] = state.customWords.map(cw=>[cw.word, cw.hints.length ? cw.hints : ['Mystery'], cw.author || '']);
   }
   return all;
 }
@@ -1211,14 +1348,18 @@ function getAllTopics(){
 // ---------- IndexedDB persistence ----------
 // Saves setup (topics, players, larper count, custom words) and any round in
 // progress, so closing the tab or locking the phone doesn't lose anything.
-const DB_NAME = 'who-is-larping', STORE = 'kv', SAVE_KEY = 'state';
+const DB_NAME = 'who-is-larping', STORE = 'kv', SAVE_KEY = 'state', CASES = 'cases';
 let dbPromise = null;
 function openDB(){
   if(!dbPromise){
     dbPromise = new Promise((resolve, reject)=>{
       if(!window.indexedDB) return reject(new Error('IndexedDB unavailable'));
-      const req = indexedDB.open(DB_NAME, 1);
-      req.onupgradeneeded = ()=> req.result.createObjectStore(STORE);
+      const req = indexedDB.open(DB_NAME, 2);
+      req.onupgradeneeded = ()=>{
+        const db = req.result;
+        if(!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE);
+        if(!db.objectStoreNames.contains(CASES)) db.createObjectStore(CASES, {keyPath:'id'});
+      };
       req.onsuccess = ()=> resolve(req.result);
       req.onerror = ()=> reject(req.error);
     });
@@ -1243,6 +1384,34 @@ async function idbSet(key, value){
   });
 }
 
+// --- case history (one record per closed case) ---
+async function idbPutCase(rec){
+  const db = await openDB();
+  return new Promise((resolve, reject)=>{
+    const tx = db.transaction(CASES, 'readwrite');
+    tx.objectStore(CASES).put(rec);
+    tx.oncomplete = ()=> resolve();
+    tx.onerror = ()=> reject(tx.error);
+  });
+}
+async function idbDeleteCase(id){
+  const db = await openDB();
+  return new Promise((resolve, reject)=>{
+    const tx = db.transaction(CASES, 'readwrite');
+    tx.objectStore(CASES).delete(id);
+    tx.oncomplete = ()=> resolve();
+    tx.onerror = ()=> reject(tx.error);
+  });
+}
+async function idbGetAllCases(){
+  const db = await openDB();
+  return new Promise((resolve, reject)=>{
+    const req = db.transaction(CASES, 'readonly').objectStore(CASES).getAll();
+    req.onsuccess = ()=> resolve(req.result || []);
+    req.onerror = ()=> reject(req.error);
+  });
+}
+
 function snapshotState(){
   const inRound = state.game && (state.screen==='board' || state.screen==='reveal');
   return {
@@ -1264,6 +1433,14 @@ function persist(){
   }, 150);
 }
 function saveCustomWords(){ persist(); }
+// save right away if the tab is being hidden or closed (don't wait for the debounce)
+function flushPersist(){
+  if(!persistTimer || state.screen.startsWith('remote')) return;
+  clearTimeout(persistTimer); persistTimer=null;
+  idbSet(SAVE_KEY, snapshotState()).catch(()=>{});
+}
+window.addEventListener('pagehide', flushPersist);
+document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='hidden') flushPersist(); });
 
 async function loadState(){
   let saved = null;
@@ -1301,6 +1478,9 @@ function render(){
   else if(state.screen==='setup-custom') renderSetupCustom();
   else if(state.screen==='board') renderBoard();
   else if(state.screen==='reveal') renderReveal();
+  else if(state.screen==='history') renderHistory();
+  else if(state.screen==='case-detail') renderCaseDetail();
+  else if(state.screen==='insights') renderInsights();
   else if(state.screen==='remote-loading') renderRemoteLoading();
   else if(state.screen==='remote-view') renderRemoteView();
   else if(state.screen==='remote-error') renderRemoteError();
@@ -1379,9 +1559,18 @@ function renderSetup(){
       <div class="menu-card-chevron">›</div>
     </div>
 
+    <div class="card menu-card" data-nav="history">
+      <div>
+        <div class="menu-card-title">Case history</div>
+        <div class="menu-card-sub">${state.cases.length ? `${state.cases.length} case${state.cases.length>1?'s':''} closed · view stats &amp; insights` : 'No cases closed yet'}</div>
+      </div>
+      <div class="menu-card-chevron">›</div>
+    </div>
+
     <button class="primary-btn" id="startBtn" ${canStart?'':'disabled'}>Deal the case</button>
     ${state.players.length>0 && state.players.length<3 ? `<div class="section-hint" style="text-align:center;margin-top:10px;">Add ${3-state.players.length} more player${3-state.players.length>1?'s':''} to start</div>`:''}
     ${state.players.length>=3 && state.topics.size===0 ? `<div class="section-hint" style="text-align:center;margin-top:10px;">Pick at least one topic to start</div>`:''}
+    ${state.dealError ? `<div class="section-hint" style="text-align:center;margin-top:10px;color:var(--cherry-bright);">${escapeHtml(state.dealError)}</div>`:''}
   `;
 
   document.querySelectorAll('[data-nav]').forEach(el=>{
@@ -1401,6 +1590,19 @@ function backLink(){
 function wireBackLink(){
   const backBtn = document.getElementById('backBtn');
   if(backBtn) backBtn.onclick = ()=>{ state.screen='setup'; render(); };
+}
+
+// ---------- custom word authors ----------
+function judgeBody(word){
+  return `
+    <div class="stamp judge">JUDGE</div>
+    <div class="reveal-desc">You wrote this case's word${word?` (<b style="color:var(--cream)">${escapeHtml(word)}</b>)`:''}, so you're sitting this one out. Keep the discussion moving, call out stalling, and don't give anything away.</div>`;
+}
+const normName = n => String(n||'').trim().toLowerCase();
+function authorOptions(selected){
+  const opts = [{v:'', t:'Someone not playing / not set'}].concat(state.players.map(p=>({v:p.name, t:p.name})));
+  if(selected && !state.players.some(p=>normName(p.name)===normName(selected))) opts.push({v:selected, t:selected+' (not in this game)'});
+  return opts.map(o=>`<option value="${escapeAttr(o.v)}" ${normName(o.v)===normName(selected)?'selected':''}>${escapeHtml(o.t)}</option>`).join('');
 }
 
 // ---------- TOPICS SCREEN ----------
@@ -1576,9 +1778,12 @@ function renderSetupCustom(){
           <span>Tap to reveal word</span>
         </div>
       `;
+    const authorLine = `
+        <div class="cw-author">Written by</div>
+        <select class="author-select small" data-cwauthor="${cw.id}" aria-label="Who wrote this word">${authorOptions(cw.author)}</select>`;
     return `
     <div class="custom-word-row" data-cwid="${cw.id}">
-      <div class="cw-info" data-reveal="${cw.id}">${inner}</div>
+      <div class="cw-info" data-reveal="${cw.id}">${inner}${authorLine}</div>
       <button type="button" class="rm-btn" data-rmword="${cw.id}">✕</button>
     </div>`;
   }).join('');
@@ -1609,6 +1814,8 @@ function renderSetupCustom(){
           <button type="button" class="add-btn" id="addHintBtn">+</button>
         </div>
         ${pendingHintChips ? `<div class="hint-chip-row">${pendingHintChips}</div>` : ''}
+        <div class="section-hint" style="margin:6px 0 8px;">Who wrote this word? If it's drawn, they'll be the judge that round so their inside knowledge doesn't spoil it.</div>
+        <select id="authorSelect" class="author-select">${authorOptions(state.pendingAuthor)}</select>
         <button type="button" class="primary-btn" id="saveCustomWordBtn" ${state.pendingHints.length===0?'disabled':''}>Save word</button>
         <div class="section-hint" style="text-align:center;margin:10px 0 0;">${state.pendingHints.length===0?'Add at least one hint to save':''}</div>
       </div>
@@ -1633,6 +1840,7 @@ function renderSetupCustom(){
       render();
     };
     document.getElementById('addHintBtn').onclick = addPendingHint;
+    document.getElementById('authorSelect').onchange = e=>{ state.pendingAuthor = e.target.value; };
     customHintInput.addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); addPendingHint(); }});
 
     document.querySelectorAll('[data-rmhint]').forEach(el=>{
@@ -1644,7 +1852,7 @@ function renderSetupCustom(){
 
     saveBtn.onclick = ()=>{
       if(state.pendingHints.length===0) return;
-      state.customWords.push({id:uid(6), word:state.pendingWord, hints:[...state.pendingHints]});
+      state.customWords.push({id:uid(6), word:state.pendingWord, hints:[...state.pendingHints], author:state.pendingAuthor || ''});
       state.pendingHints = [];
       state.pendingWord = '';
       state.customWordStep = 'word';
@@ -1701,8 +1909,15 @@ function renderSetupCustom(){
     };
   });
 
+  document.querySelectorAll('[data-cwauthor]').forEach(sel=>{
+    sel.onchange = ()=>{
+      const cw = state.customWords.find(x=>x.id===sel.dataset.cwauthor);
+      if(cw){ cw.author = sel.value; saveCustomWords(); render(); }
+    };
+  });
   document.querySelectorAll('[data-reveal]').forEach(el=>{
-    el.onclick = ()=>{
+    el.onclick = (e)=>{
+      if(e.target.closest('select')) return;   // changing the author shouldn't toggle the peek
       const id = el.dataset.reveal;
       if(state.revealedCustomWords.has(id)) state.revealedCustomWords.delete(id);
       else state.revealedCustomWords.add(id);
@@ -1713,14 +1928,27 @@ function renderSetupCustom(){
 
 
 async function startGame(){
-  const topicPool = Array.from(state.topics);
+  const all = getAllTopics();
+  const authorIdx = author => author ? state.players.findIndex(p=>normName(p.name)===normName(author)) : -1;
+  // a word whose author is playing needs 3 other players, otherwise skip it this round
+  const usable = entry => authorIdx(entry[2]) < 0 || state.players.length - 1 >= 3;
+  const topicPool = Array.from(state.topics).filter(t=>all[t] && all[t].some(usable));
+  if(!topicPool.length){
+    state.dealError = "Every word in your topics was written by someone playing, and a judge needs 3 other players. Add a player or pick another topic.";
+    state.screen = 'setup'; state.game = null;
+    render(); return;
+  }
+  state.dealError = null;
   const topic = topicPool[Math.floor(Math.random()*topicPool.length)];
-  const words = getAllTopics()[topic];
-  const [word, hintOptions] = words[Math.floor(Math.random()*words.length)];
+  const words = all[topic].filter(usable);
+  const [word, hintOptions, author] = words[Math.floor(Math.random()*words.length)];
   const hint = hintOptions[Math.floor(Math.random()*hintOptions.length)];
+  const judgeIdx = authorIdx(author);
+
   clampLarperCount();
-  const count = state.larperCount;
-  const shuffledIdx = state.players.map((_,i)=>i).sort(()=>Math.random()-0.5);
+  const suspects = state.players.map((_,i)=>i).filter(i=>i!==judgeIdx);
+  const count = Math.min(state.larperCount, suspects.length - 1);
+  const shuffledIdx = suspects.sort(()=>Math.random()-0.5);
   const larperSet = new Set(shuffledIdx.slice(0, count));
   const phrase = BOARD_PHRASES[Math.floor(Math.random()*BOARD_PHRASES.length)];
   const endPhrase = BOARD_PHRASES[Math.floor(Math.random()*BOARD_PHRASES.length)];
@@ -1728,7 +1956,7 @@ async function startGame(){
   const game = {
     id: uid(7),
     topic, word, hint, phrase, endPhrase,
-    players: state.players.map((p,i)=>({id:p.id, name:p.name, code:p.code, isLarper: larperSet.has(i)})),
+    players: state.players.map((p,i)=>({id:p.id, name:p.name, code:p.code, isLarper: larperSet.has(i), isJudge: i===judgeIdx})),
     createdAt: Date.now()
   };
   state.game = game;
@@ -1743,13 +1971,13 @@ function renderBoard(){
   const cards = g.players.map(p=>{
     const seen = state.revealed.has(p.id);
     return `
-      <div class="case-card ${seen?'seen':''}" data-open="${p.id}">
+      <div class="case-card ${seen?'seen':''} ${p.isJudge?'judge-card':''}" data-open="${p.id}">
         ${seen?'<div class="seal">✓</div>':''}
         <div>
           <div class="redact"></div>
           <div class="name">${escapeHtml(p.name)}</div>
         </div>
-        <div class="tag">Case File</div>
+        <div class="tag">${p.isJudge?'Judge':'Case File'}</div>
         <button class="link-btn" data-link="${p.id}" title="Send remote link">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
         </button>
@@ -1784,7 +2012,8 @@ function renderBoard(){
     };
   });
   document.getElementById('endBtn').onclick = ()=>{
-    state.screen='reveal';
+    state.closePick = new Set();
+    state.activeModal = {type:'close'};
     render();
   };
 }
@@ -1795,6 +2024,14 @@ function renderReveal(){
   const larpers = g.players.filter(p=>p.isLarper);
   const multi = larpers.length > 1;
   const namesHtml = larpers.map(p=>escapeHtml(p.name)).join(' &amp; ');
+  let winnersHtml = '';
+  if(Array.isArray(g.winners)){
+    const won = g.players.filter(p=>g.winners.includes(p.id));
+    const outcome = outcomeOf(g.players.map(p=>({isLarper:p.isLarper, won:g.winners.includes(p.id)})));
+    winnersHtml = `
+      <div class="reveal-winners">Won: <b>${won.map(p=>escapeHtml(p.name)).join(', ')}</b></div>
+      <div class="outcome-badge ${outcome}">${OUTCOME_LABEL[outcome]}</div>`;
+  }
 
   app.innerHTML = `
     ${brandHeader('case closed')}
@@ -1804,10 +2041,17 @@ function renderReveal(){
       <div class="reveal-loading">Unsealing case file…</div>
       <div class="larper-reveal-name">${namesHtml}</div>
       <div class="reveal-word">The word was <b>${escapeHtml(g.word)}</b></div>
+      ${winnersHtml}
       <button class="primary-btn" id="playAgainBtn" style="margin-top:28px;">Play Again</button>
       <button class="ghost-btn" id="newSetupBtn">Change Players &amp; Topics</button>
+      <button class="ghost-btn" id="toHistoryBtn">View case history</button>
     </div>
   `;
+  document.getElementById('toHistoryBtn').onclick = ()=>{
+    state.screen='history';
+    state.game=null;
+    render();
+  };
 
   document.getElementById('playAgainBtn').onclick = ()=>{
     startGame();
@@ -1829,7 +2073,7 @@ function renderModal(){
   const g = state.game;
 
   if(type==='reveal'){
-    const body = player.isLarper ? `
+    const body = player.isJudge ? judgeBody(g.word) : player.isLarper ? `
       <div class="stamp larper">LARPER</div>
       <div class="reveal-desc">You don't know the word. Bluff convincingly using this to steer your guesses:</div>
       <div class="hint-box">
@@ -1847,6 +2091,24 @@ function renderModal(){
           <div class="reveal-for">For ${escapeHtml(player.name)}'s eyes only</div>
           ${body}
           <button class="close-btn" id="closeModal">Hide &amp; pass it on</button>
+        </div>
+      </div>`;
+  }
+
+  if(type==='close'){
+    const picks = g.players.filter(p=>!p.isJudge).map(p=>`
+      <button type="button" class="win-pick ${state.closePick.has(p.id)?'on':''}" data-win="${p.id}">
+        <span>${escapeHtml(p.name)}</span>
+        <span class="wp-check">✓</span>
+      </button>`).join('');
+    return `
+      <div class="overlay" id="overlay">
+        <div class="reveal-card close-modal-card">
+          <div class="reveal-for">Closing case file</div>
+          <div class="section-title" style="font-size:20px;">Who is left?</div>
+          <div class="win-list">${picks}</div>
+          <button type="button" class="primary-btn" id="closeConfirm" ${state.closePick.size?'':'disabled'} style="margin-top:12px;">Close the case</button>
+          <button type="button" class="ghost-btn" id="closeCancel">Keep investigating</button>
         </div>
       </div>`;
   }
@@ -1876,6 +2138,7 @@ function buildPlayerLink(game, player){
     n: player.name,
     t: game.topic,
     l: player.isLarper ? 1 : 0,
+    j: player.isJudge ? 1 : 0,
     c: player.isLarper ? game.hint : game.word  // larpers only get the hint
   };
   return base + '#r=' + encodeRole(role);
@@ -1897,6 +2160,25 @@ document.addEventListener('click', (e)=>{
     state.activeModal=null;
     render();
   }
+  const winBtn = e.target.closest('[data-win]');
+  if(winBtn){
+    const id = winBtn.dataset.win;
+    if(state.closePick.has(id)) state.closePick.delete(id); else state.closePick.add(id);
+    winBtn.classList.toggle('on', state.closePick.has(id));   // update in place: no re-render flicker
+    const confirmBtn = document.getElementById('closeConfirm');
+    if(confirmBtn) confirmBtn.disabled = state.closePick.size===0;
+    vibrate(10);
+    return;
+  }
+  if(e.target.closest('#closeCancel')){
+    state.activeModal=null;
+    render();
+    return;
+  }
+  if(e.target.closest('#closeConfirm')){
+    if(state.closePick.size) closeCase();
+    return;
+  }
   if(e.target.id==='copyBtn'){
     const field = document.getElementById('linkField');
     field.select();
@@ -1914,6 +2196,374 @@ document.addEventListener('click', (e)=>{
     if(msg) msg.textContent = ok ? 'Copied to clipboard' : 'Couldn\'t auto-copy — select the text and copy manually';
   }
 });
+
+// ---------- CLOSING A CASE ----------
+const OUTCOME_LABEL = {larpers:'Larpers escaped', detectives:'Detectives cracked it', split:'Split decision'};
+function outcomeOf(players){
+  const larperWon = players.some(p=>p.isLarper && p.won);
+  const detWon = players.some(p=>!p.isLarper && p.won);
+  if(larperWon && detWon) return 'split';
+  return larperWon ? 'larpers' : 'detectives';
+}
+
+function closeCase(){
+  const g = state.game;
+  if(!g || g.closedAt) return;              // never record the same case twice
+  g.winners = Array.from(state.closePick);
+  g.closedAt = Date.now();
+  const players = g.players.map(p=>({name:p.name, isLarper:p.isLarper, isJudge:!!p.isJudge, won:g.winners.includes(p.id)}));
+  const record = {
+    id: g.id,
+    num: state.cases.reduce((m,c)=>Math.max(m, c.num||0), 0) + 1,
+    startedAt: g.createdAt,
+    closedAt: g.closedAt,
+    topic: g.topic, word: g.word, hint: g.hint,
+    larperCount: players.filter(p=>p.isLarper).length,
+    judge: (players.find(p=>p.isJudge)||{}).name || null,
+    players,
+    outcome: outcomeOf(players)
+  };
+  state.cases.unshift(record);
+  idbPutCase(record).catch(e=>console.error('case save failed', e));
+  state.activeModal = null;
+  state.closePick = new Set();
+  state.screen = 'reveal';
+  render();
+}
+
+// ---------- shared helpers ----------
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function fmtDay(ts){ const d=new Date(ts); return `${MONTHS[d.getMonth()]} ${d.getDate()}`; }
+function fmtTime(ts){
+  const d=new Date(ts); let h=d.getHours(); const m=String(d.getMinutes()).padStart(2,'0');
+  const ap = h>=12?'PM':'AM'; h = h%12||12; return `${h}:${m} ${ap}`;
+}
+function fmtDuration(ms){
+  if(!ms || ms<0) return '—';
+  const mins = Math.round(ms/60000);
+  if(mins<1) return '< 1 min';
+  if(mins<60) return `${mins} min`;
+  return `${Math.floor(mins/60)}h ${mins%60}m`;
+}
+function pct(n,d){ return d ? Math.round(n/d*100)+'%' : '—'; }
+function names(list){ return list.map(p=>escapeHtml(p.name)).join(', '); }
+function backTo(label, screen){
+  return `<button class="back-link" data-back="${screen}">‹ ${label}</button>`;
+}
+function wireBackTo(){
+  document.querySelectorAll('[data-back]').forEach(el=>{
+    el.onclick = ()=>{ state.screen = el.dataset.back; state.confirmDeleteId=null; render(); };
+  });
+}
+
+// ---------- HISTORY SCREEN ----------
+function renderHistory(){
+  const rows = state.cases.map(c=>{
+    const larpers = c.players.filter(p=>p.isLarper);
+    const winners = c.players.filter(p=>p.won);
+    return `
+      <tr data-case="${c.id}">
+        <td class="num-col">#${c.num}</td>
+        <td class="muted">${fmtDay(c.closedAt)}<br/><span style="font-size:11px;">${fmtTime(c.closedAt)}</span></td>
+        <td><div class="clip larper-name">${names(larpers)}</div></td>
+        <td><div class="clip">${names(winners)}</div></td>
+        <td class="chev">›</td>
+      </tr>`;
+  }).join('');
+
+  app.innerHTML = `
+    ${brandHeader('case archive')}
+    ${backTo('Back to setup','setup')}
+    <div class="card">
+      <div class="section-title">Case history</div>
+      <div class="section-hint">Every closed case, newest first. Tap a case to open its full file.</div>
+      <div class="history-actions">
+        <button class="primary-btn" id="insightsBtn">Insights</button>
+      </div>
+      ${state.cases.length ? `
+      <div class="table-scroll">
+        <table class="case-table">
+          <thead><tr><th>Case</th><th>Played</th><th>Larper</th><th>Won</th><th></th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>` : `<div class="empty-note">No cases on file yet.<br/>Finish a round with <b>Close the case</b> and it'll show up here.</div>`}
+    </div>
+  `;
+  wireBackTo();
+  document.getElementById('insightsBtn').onclick = ()=>{ state.screen='insights'; render(); };
+  document.querySelectorAll('[data-case]').forEach(el=>{
+    el.onclick = ()=>{ state.viewCaseId = el.dataset.case; state.confirmDeleteId=null; state.screen='case-detail'; render(); };
+  });
+}
+
+// ---------- CASE DETAIL SCREEN ----------
+function renderCaseDetail(){
+  const c = state.cases.find(x=>x.id===state.viewCaseId);
+  if(!c){ state.screen='history'; render(); return; }
+  const playerRows = c.players.map(p=>`
+    <tr>
+      <td>${escapeHtml(p.name)}</td>
+      <td><span class="role-tag ${p.isJudge?'judge':p.isLarper?'larper':'detective'}">${p.isJudge?'Judge':p.isLarper?'Larper':'Detective'}</span></td>
+      <td class="${p.won?'result-won':'result-lost'}">${p.isJudge?'—':p.won?'Won':'Lost'}</td>
+    </tr>`).join('');
+  const armed = state.confirmDeleteId===c.id;
+
+  app.innerHTML = `
+    ${brandHeader(`case #${c.num}`)}
+    ${backTo('Back to history','history')}
+    <div class="card">
+      <div class="section-title">Case #${c.num}</div>
+      <div class="section-hint">${fmtDay(c.closedAt)} at ${fmtTime(c.closedAt)}</div>
+      <div class="outcome-badge ${c.outcome}" style="margin:0 0 16px;">${OUTCOME_LABEL[c.outcome]}</div>
+      <div class="detail-grid">
+        <div class="detail-item"><div class="dl">Secret word</div><div class="dv">${escapeHtml(c.word)}</div></div>
+        <div class="detail-item"><div class="dl">Larper hint</div><div class="dv">${escapeHtml(c.hint)}</div></div>
+        <div class="detail-item"><div class="dl">Topic</div><div class="dv">${escapeHtml(c.topic)}</div></div>
+        <div class="detail-item"><div class="dl">Case length</div><div class="dv">${fmtDuration(c.closedAt - c.startedAt)}</div></div>
+        <div class="detail-item"><div class="dl">Players</div><div class="dv">${c.players.filter(p=>!p.isJudge).length}${c.judge?` <span style="color:var(--muted);font-weight:500;font-size:12px;">+ judge ${escapeHtml(c.judge)}</span>`:''}</div></div>
+        <div class="detail-item"><div class="dl">Larpers</div><div class="dv">${c.larperCount}</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-title">Players on this case</div>
+      <div class="section-hint">Who was who, and who came out on top.</div>
+      <table class="case-table">
+        <thead><tr><th>Player</th><th>Role</th><th>Result</th></tr></thead>
+        <tbody>${playerRows}</tbody>
+      </table>
+    </div>
+    <button class="ghost-btn danger-btn ${armed?'armed':''}" id="deleteCaseBtn">${armed?'Tap again to delete this case':'Delete this case'}</button>
+  `;
+  wireBackTo();
+  document.getElementById('deleteCaseBtn').onclick = async ()=>{
+    if(state.confirmDeleteId!==c.id){ state.confirmDeleteId=c.id; render(); return; }
+    state.cases = state.cases.filter(x=>x.id!==c.id);
+    state.confirmDeleteId=null;
+    try{ await idbDeleteCase(c.id); }catch(e){ console.error('delete failed', e); }
+    state.screen='history';
+    render();
+  };
+}
+
+// ---------- INSIGHTS SCREEN ----------
+const C_LARPER = '#ff2c4f', C_DETECTIVE = '#4fa3d1', C_NEUTRAL = '#d9c7bf', C_SPLIT = '#7a6265';
+
+function playerStats(cases){
+  const map = new Map();
+  // oldest -> newest so the display name follows the most recent spelling
+  [...cases].reverse().forEach(c=>c.players.filter(p=>!p.isJudge).forEach(p=>{
+    const k = p.name.trim().toLowerCase();
+    let s = map.get(k);
+    if(!s){ s={name:p.name, played:0, wins:0, larper:0, larperWins:0, detGames:0, detWins:0}; map.set(k,s); }
+    s.name = p.name;
+    s.played++; if(p.won) s.wins++;
+    if(p.isLarper){ s.larper++; if(p.won) s.larperWins++; }
+    else { s.detGames++; if(p.won) s.detWins++; }
+  }));
+  return [...map.values()];
+}
+
+function barChart(rows, color){
+  if(!rows.length) return `<div class="empty-note">Not enough data yet.</div>`;
+  const max = Math.max(1, ...rows.map(r=>r.value));
+  return `<div class="bar-chart">${rows.map(r=>`
+    <div class="bar-row" title="${escapeAttr(r.title || (r.label+': '+r.value))}">
+      <div class="bar-label">${escapeHtml(r.label)}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${r.value ? Math.max(3, r.value/max*100) : 0}%; background:${color};"></div></div>
+      <div class="bar-val">${r.display!=null ? r.display : r.value}</div>
+    </div>`).join('')}</div>`;
+}
+
+function splitChart(counts){
+  const total = counts.larpers + counts.detectives + counts.split;
+  const segs = [
+    {k:'detectives', label:'Detectives cracked it', color:C_DETECTIVE},
+    {k:'larpers', label:'Larpers escaped', color:C_LARPER},
+    {k:'split', label:'Split decision', color:C_SPLIT}
+  ].filter(s=>counts[s.k]>0 || s.k!=='split');
+  const bar = segs.filter(s=>counts[s.k]>0).map(s=>
+    `<div style="flex:${counts[s.k]}; background:${s.color};" title="${s.label}: ${counts[s.k]} (${pct(counts[s.k],total)})"></div>`).join('');
+  const legend = segs.map(s=>`
+    <div class="legend-item"><span class="sw" style="background:${s.color}"></span>${s.label} <span class="lv">${counts[s.k]} · ${pct(counts[s.k],total)}</span></div>`).join('');
+  return `<div class="split-bar">${bar}</div><div class="legend">${legend}</div>`;
+}
+
+function lineChart(cases){
+  // cumulative larper win rate after each case, oldest -> newest
+  const ordered = [...cases].sort((a,b)=>a.closedAt-b.closedAt);
+  let escaped = 0;
+  const pts = ordered.map((c,i)=>{
+    if(c.players.some(p=>p.isLarper && p.won)) escaped++;
+    return {num:c.num, rate: escaped/(i+1)*100, n:i+1, escaped};
+  });
+  const W=320, H=150, L=34, R=10, T=10, B=24;
+  const x = i => pts.length===1 ? L+(W-L-R)/2 : L + i*(W-L-R)/(pts.length-1);
+  const y = v => T + (100-v)*(H-T-B)/100;
+  const grid = [0,50,100].map(v=>`
+    <line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(243,231,225,${v===50?0.16:0.07})" stroke-width="1" ${v===50?'stroke-dasharray="3 4"':''}/>
+    <text x="${L-8}" y="${y(v)+3.5}" text-anchor="end" font-size="9" fill="#7a6265" font-family="JetBrains Mono, monospace">${v}%</text>`).join('');
+  const path = pts.map((p,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${y(p.rate).toFixed(1)}`).join(' ');
+  const dots = pts.map((p,i)=>`
+    <g class="pt" data-readout="Case #${p.num}: a larper had won <b>${p.escaped} of ${p.n}</b> cases (<b>${Math.round(p.rate)}%</b>)">
+      <circle cx="${x(i)}" cy="${y(p.rate)}" r="12" fill="transparent"/>
+      <circle cx="${x(i)}" cy="${y(p.rate)}" r="4.5" fill="${C_LARPER}" stroke="#150f10" stroke-width="2"/>
+      <title>Case #${p.num}: ${Math.round(p.rate)}% (${p.escaped}/${p.n})</title>
+    </g>`).join('');
+  const xLabels = pts.length ? `
+    <text x="${x(0)}" y="${H-6}" text-anchor="${pts.length===1?'middle':'start'}" font-size="9" fill="#7a6265" font-family="JetBrains Mono, monospace">#${pts[0].num}</text>
+    ${pts.length>1?`<text x="${x(pts.length-1)}" y="${H-6}" text-anchor="end" font-size="9" fill="#7a6265" font-family="JetBrains Mono, monospace">#${pts[pts.length-1].num}</text>`:''}` : '';
+  const last = pts[pts.length-1];
+  return `
+    <div class="line-chart">
+      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Larper win rate over time">
+        ${grid}
+        <path d="${path}" fill="none" stroke="${C_LARPER}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+        ${dots}
+        ${xLabels}
+      </svg>
+      <div class="chart-readout" id="lineReadout">${last ? `Now: a larper wins <b>${Math.round(last.rate)}%</b> of cases · tap a point for history` : ''}</div>
+    </div>`;
+}
+
+function renderInsights(){
+  const cases = state.cases;
+  const total = cases.length;
+  let body;
+
+  if(!total){
+    body = `<div class="card"><div class="empty-note">No closed cases yet.<br/>Play a few rounds and your stats will show up here.</div></div>`;
+  } else {
+    const counts = {larpers:0, detectives:0, split:0};
+    cases.forEach(c=>counts[c.outcome]++);
+    const larperEscapes = cases.filter(c=>c.players.some(p=>p.isLarper && p.won)).length;
+    const avgPlayers = (cases.reduce((s,c)=>s+c.players.filter(p=>!p.isJudge).length,0)/total).toFixed(1);
+    const avgLen = cases.reduce((s,c)=>s+Math.max(0,c.closedAt-c.startedAt),0)/total;
+    const stats = playerStats(cases);
+
+    // highlights
+    const byLarperWins = stats.filter(s=>s.larperWins>0).sort((a,b)=>b.larperWins-a.larperWins || (b.larperWins/b.larper)-(a.larperWins/a.larper));
+    const byDetective = stats.filter(s=>s.detWins>0).sort((a,b)=>(b.detWins/b.detGames)-(a.detWins/a.detGames) || b.detGames-a.detGames);
+    const byLarperCount = [...stats].sort((a,b)=>b.larper-a.larper);
+    const byWins = [...stats].sort((a,b)=>b.wins-a.wins || (b.wins/b.played)-(a.wins/a.played));
+    const topicCount = {};
+    cases.forEach(c=>topicCount[c.topic]=(topicCount[c.topic]||0)+1);
+    const topics = Object.entries(topicCount).sort((a,b)=>b[1]-a[1]);
+    const escapedWords = cases.filter(c=>c.players.some(p=>p.isLarper && p.won)).slice(0,3).map(c=>c.word);
+
+    const hl = (k, v, sub)=>`<div class="highlight"><div class="hk">${k}</div><div class="hv">${v}${sub?`<small>${sub}</small>`:''}</div></div>`;
+    const highlights = [
+      hl('Top winner', byWins[0] ? escapeHtml(byWins[0].name) : '—', byWins[0] ? `${byWins[0].wins} win${byWins[0].wins===1?'':'s'} in ${byWins[0].played} cases` : ''),
+      hl('Slipperiest larper', byLarperWins[0] ? escapeHtml(byLarperWins[0].name) : 'Nobody yet', byLarperWins[0] ? `escaped ${byLarperWins[0].larperWins} of ${byLarperWins[0].larper} times as larper` : 'every larper has been caught'),
+      hl('Sharpest detective', byDetective[0] ? escapeHtml(byDetective[0].name) : '—', byDetective[0] ? `won ${byDetective[0].detWins} of ${byDetective[0].detGames} as a detective` : ''),
+      hl('Larper magnet', byLarperCount[0] && byLarperCount[0].larper ? escapeHtml(byLarperCount[0].name) : '—', byLarperCount[0] && byLarperCount[0].larper ? `picked as larper ${byLarperCount[0].larper} time${byLarperCount[0].larper===1?'':'s'}` : ''),
+      hl('Favorite topic', escapeHtml(topics[0][0]), `${topics[0][1]} case${topics[0][1]===1?'':'s'}`),
+      hl('Words larpers got away with', escapedWords.length ? escapedWords.map(escapeHtml).join(', ') : 'None yet', escapedWords.length ? 'most recent first' : '')
+    ].join('');
+
+    // per-day activity (last 10 days with games), oldest -> newest
+    const dayMap = new Map();
+    [...cases].sort((a,b)=>a.closedAt-b.closedAt).forEach(c=>{
+      const key = new Date(c.closedAt).toDateString();
+      if(!dayMap.has(key)) dayMap.set(key, {label:fmtDay(c.closedAt), value:0});
+      dayMap.get(key).value++;
+    });
+    const days = [...dayMap.values()].slice(-10).map(d=>({...d, title:`${d.label}: ${d.value} case${d.value===1?'':'s'}`}));
+
+    const leaderboard = [...stats].sort((a,b)=>b.wins-a.wins || b.played-a.played).map(s=>`
+      <tr>
+        <td>${escapeHtml(s.name)}</td>
+        <td>${s.played}</td>
+        <td class="hi">${s.wins}</td>
+        <td class="hi">${pct(s.wins,s.played)}</td>
+        <td>${s.larper}</td>
+        <td>${s.larperWins}</td>
+      </tr>`).join('');
+
+    const topicTable = topics.map(([t,n])=>{
+      const tc = cases.filter(c=>c.topic===t);
+      const esc = tc.filter(c=>c.players.some(p=>p.isLarper && p.won)).length;
+      return `<tr><td>${escapeHtml(t)}</td><td>${n}</td><td class="hi">${pct(esc,n)}</td></tr>`;
+    }).join('');
+
+    body = `
+      <div class="stat-grid">
+        <div class="stat-tile"><div class="sl">Cases closed</div><div class="sv">${total}</div><div class="ss">avg ${fmtDuration(avgLen)} each</div></div>
+        <div class="stat-tile"><div class="sl">Larper win rate</div><div class="sv">${pct(larperEscapes,total)}</div><div class="ss">a larper won ${larperEscapes} of ${total}${counts.split?' (incl. splits)':''}</div></div>
+        <div class="stat-tile"><div class="sl">Detective sweeps</div><div class="sv">${pct(counts.detectives,total)}</div><div class="ss">${counts.detectives} of ${total} cases</div></div>
+        <div class="stat-tile"><div class="sl">Avg players</div><div class="sv">${avgPlayers}</div><div class="ss">${stats.length} different player${stats.length===1?'':'s'}</div></div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Case highlights</div>
+        <div class="section-hint">Bragging rights, based on every case on file.</div>
+        <div class="highlight-list">${highlights}</div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Who wins more?</div>
+        <div class="section-hint">How every case ended.</div>
+        ${splitChart(counts)}
+      </div>
+
+      <div class="card">
+        <div class="section-title">Larper win rate over time</div>
+        <div class="section-hint">Share of cases so far where at least one larper won. Dashed line = 50%.</div>
+        ${lineChart(cases)}
+      </div>
+
+      <div class="card">
+        <div class="section-title">Wins by player</div>
+        <div class="section-hint">Total rounds won, as larper or detective.</div>
+        ${barChart(byWins.slice(0,10).map(s=>({label:s.name, value:s.wins, title:`${s.name}: ${s.wins} wins in ${s.played} cases (${pct(s.wins,s.played)})`})), C_NEUTRAL)}
+      </div>
+
+      <div class="card">
+        <div class="section-title">Times picked as larper</div>
+        <div class="section-hint">Pure luck of the draw. Right column shows how many times they escaped.</div>
+        ${barChart(byLarperCount.filter(s=>s.larper>0).slice(0,10).map(s=>({label:s.name, value:s.larper, display:`${s.larper} · ${s.larperWins} esc`, title:`${s.name}: larper ${s.larper}x, escaped ${s.larperWins}x`})), C_LARPER)}
+      </div>
+
+      <div class="card">
+        <div class="section-title">Cases per day</div>
+        <div class="section-hint">Your last ${days.length} game day${days.length===1?'':'s'}.</div>
+        ${barChart(days, C_NEUTRAL)}
+      </div>
+
+      <div class="card">
+        <div class="section-title">Player leaderboard</div>
+        <div class="section-hint">Esc = rounds won as the larper.</div>
+        <div class="table-scroll">
+          <table class="stats-table">
+            <thead><tr><th>Player</th><th>Played</th><th>Wins</th><th>Win %</th><th>Larper</th><th>Esc</th></tr></thead>
+            <tbody>${leaderboard}</tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Topics</div>
+        <div class="section-hint">How often each topic came up, and how often a larper won it.</div>
+        <table class="stats-table">
+          <thead><tr><th>Topic</th><th>Cases</th><th>Larper win %</th></tr></thead>
+          <tbody>${topicTable}</tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  app.innerHTML = `
+    ${brandHeader('case insights')}
+    ${backTo('Back to history','history')}
+    ${body}
+  `;
+  wireBackTo();
+  document.querySelectorAll('.line-chart .pt').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      const out = document.getElementById('lineReadout');
+      if(out) out.innerHTML = el.dataset.readout;
+    });
+  });
+}
 
 // ---------- REMOTE SCREENS ----------
 function renderRemoteLoading(){
@@ -1944,7 +2594,7 @@ function renderRemoteView(){
     return;
   }
 
-  const body = player.isLarper ? `
+  const body = player.isJudge ? judgeBody(game.word) : player.isLarper ? `
     <div class="stamp larper">LARPER</div>
     <div class="reveal-desc">You don't know the word. Bluff convincingly using this to steer your guesses:</div>
     <div class="hint-box">
@@ -2029,7 +2679,7 @@ async function boot(){
     if(!role || !role.n){ state.screen='remote-error'; render(); return; }
     const isLarper = role.l===1;
     state.remotePlayer = {
-      player: {name: role.n, isLarper},
+      player: {name: role.n, isLarper, isJudge: role.j===1},
       game: {topic: role.t, word: isLarper ? '' : role.c, hint: isLarper ? role.c : ''}
     };
     state.screen='remote-view';
@@ -2037,6 +2687,9 @@ async function boot(){
     return;
   }
   await loadState();
+  try{
+    state.cases = (await idbGetAllCases()).sort((a,b)=>b.closedAt-a.closedAt);
+  }catch(e){ state.cases = []; }
   render();
 }
 
