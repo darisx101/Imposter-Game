@@ -1360,8 +1360,13 @@ function openDB(){
         if(!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE);
         if(!db.objectStoreNames.contains(CASES)) db.createObjectStore(CASES, {keyPath:'id'});
       };
-      req.onsuccess = ()=> resolve(req.result);
+      req.onsuccess = ()=>{
+        const db = req.result;
+        db.onversionchange = ()=>{ db.close(); dbPromise = null; }; // let a newer version of the game upgrade
+        resolve(db);
+      };
       req.onerror = ()=> reject(req.error);
+      req.onblocked = ()=>{ state.storageBlocked = true; if(state.screen==='setup') render(); };
     });
   }
   return dbPromise;
@@ -1427,6 +1432,7 @@ function snapshotState(){
 let persistTimer = null;
 function persist(){
   if(state.screen.startsWith('remote')) return; // remote viewers never overwrite host data
+  if(state.storageLoading) return;              // don't overwrite saved data before it has loaded
   clearTimeout(persistTimer);
   persistTimer = setTimeout(()=>{
     idbSet(SAVE_KEY, snapshotState()).catch(e=>console.error('save failed', e));
@@ -1435,7 +1441,7 @@ function persist(){
 function saveCustomWords(){ persist(); }
 // save right away if the tab is being hidden or closed (don't wait for the debounce)
 function flushPersist(){
-  if(!persistTimer || state.screen.startsWith('remote')) return;
+  if(!persistTimer || state.screen.startsWith('remote') || state.storageLoading) return;
   clearTimeout(persistTimer); persistTimer=null;
   idbSet(SAVE_KEY, snapshotState()).catch(()=>{});
 }
@@ -1570,6 +1576,7 @@ function renderSetup(){
     <button class="primary-btn" id="startBtn" ${canStart?'':'disabled'}>Deal the case</button>
     ${state.players.length>0 && state.players.length<3 ? `<div class="section-hint" style="text-align:center;margin-top:10px;">Add ${3-state.players.length} more player${3-state.players.length>1?'s':''} to start</div>`:''}
     ${state.players.length>=3 && state.topics.size===0 ? `<div class="section-hint" style="text-align:center;margin-top:10px;">Pick at least one topic to start</div>`:''}
+    ${state.storageBlocked ? `<div class="section-hint" style="text-align:center;margin-top:10px;color:var(--cherry-bright);">Loading your saved players &amp; case history… If this doesn't go away, close any other tabs with Who Is Larping open.</div>`:''}
     ${state.dealError ? `<div class="section-hint" style="text-align:center;margin-top:10px;color:var(--cherry-bright);">${escapeHtml(state.dealError)}</div>`:''}
   `;
 
@@ -2686,10 +2693,23 @@ async function boot(){
     render();
     return;
   }
-  await loadState();
-  try{
-    state.cases = (await idbGetAllCases()).sort((a,b)=>b.closedAt-a.closedAt);
-  }catch(e){ state.cases = []; }
+  state.storageLoading = true;
+  const loaded = (async ()=>{
+    await loadState();
+    try{
+      state.cases = (await idbGetAllCases()).sort((a,b)=>b.closedAt-a.closedAt);
+    }catch(e){ state.cases = []; }
+  })();
+  // Never leave the screen blank: if saved data takes too long (e.g. an old tab is
+  // blocking the database), show the game now and fill in saved data once it arrives.
+  const timedOut = await Promise.race([loaded.then(()=>false), new Promise(r=>setTimeout(()=>r(true), 1200))]);
+  if(timedOut){
+    state.storageBlocked = true;
+    render();
+    await loaded;
+  }
+  state.storageLoading = false;
+  state.storageBlocked = false;
   render();
 }
 
